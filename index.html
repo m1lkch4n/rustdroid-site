@@ -5,22 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RUSTDROID // Android launcher for Horizon</title>
 <link rel="canonical" href="https://m1lkch4n.github.io/rustdroid-site/">
-<meta name="description" content="RUSTDROID is a no-box Android launcher for Horizon: Minecraft Java 26.3 on a Rust engine. WIP prototype with instances, servers, an in-game menu and a raw-Vulkan R&D layer.">
+<meta name="description" content="RUSTDROID — No-Box HUD Android launcher for Horizon: Minecraft Java 26.3 on a Rust engine. Vulkan + wgpu rendering, instances, servers, in-game menu. WIP prototype.">
 <meta name="theme-color" content="#08090C">
+<!-- Google Search Console: <meta name="google-site-verification" content="..."> -->
+<!-- Yandex Webmaster: <meta name="yandex-verification" content="..."> -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="RUSTDROID // Android launcher for Horizon">
-<meta property="og:description" content="Minecraft Java 26.3 on a Rust engine. No-box HUD, instances, servers, in-game menu, 120 Hz+ and a raw-Vulkan R&D layer. WIP prototype.">
+<meta property="og:description" content="Minecraft Java 26.3 on a Rust engine. No-Box HUD, Vulkan and wgpu rendering, instances, servers, in-game menu, 120 Hz+. WIP prototype.">
 <meta property="og:url" content="https://m1lkch4n.github.io/rustdroid-site/">
 <meta property="og:site_name" content="RUSTDROID">
+<meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="RUSTDROID — Android launcher for Horizon, Minecraft Java 26.3 on a Rust engine">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RUSTDROID // Android launcher for Horizon">
-<meta name="twitter:description" content="Minecraft Java 26.3 on a Rust engine. WIP prototype, fork of horizon.">
+<meta name="twitter:description" content="Minecraft Java 26.3 on a Rust engine. No-Box HUD, Vulkan and wgpu rendering. WIP prototype, fork of horizon.">
 <meta name="twitter:image" content="https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png">
-<meta name="twitter:image:alt" content="RUSTDROID — Android launcher for Horizon">
+<meta name="twitter:image:alt" content="RUSTDROID — No-Box HUD Android launcher for Horizon">
 <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="./assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -55,6 +59,24 @@
       "license": "https://github.com/m1lkch4n/rustdroid/blob/main/LICENSE",
       "image": "https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png",
       "isAccessibleForFree": true,
+      "sameAs": ["https://github.com/m1lkch4n/rustdroid"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://m1lkch4n.github.io/rustdroid-site/#app",
+      "name": "RUSTDROID",
+      "description": "No-Box HUD Android launcher for Horizon: Minecraft Java 26.3 on a Rust engine, with wgpu rendering, an in-game menu and a separate raw-Vulkan R&D layer. Work-in-progress prototype; no public APK yet.",
+      "url": "https://m1lkch4n.github.io/rustdroid-site/",
+      "image": "https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png",
+      "operatingSystem": "Android 10+",
+      "applicationCategory": "GameApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isAccessibleForFree": true,
+      "license": "https://github.com/m1lkch4n/rustdroid/blob/main/LICENSE",
       "sameAs": ["https://github.com/m1lkch4n/rustdroid"]
     }
   ]
@@ -198,7 +220,7 @@
             <h3>No-Box HUD <span class="chip chip-ready">UI ready</span></h3>
             <p>Every surface floats over a living 2.5D scene instead of stacked cards: hairline frames, registration ticks, mono telemetry and 45° cuts. The launcher is the canvas.</p>
           </div>
-          <span class="feature-meta mono">SCENE // WEBGL2<br>GEOMETRY // 45°</span>
+          <span class="feature-meta mono">SCENE // WEBGL2 · GLSL<br>GEOMETRY // 45°</span>
         </li>
         <li class="feature reveal">
           <span class="feature-num mono tabular-nums">02</span>
@@ -240,7 +262,7 @@
           </span>
           <div class="feature-body">
             <h3>In-game menu <span class="chip chip-ready">Shipped</span></h3>
-            <p>RUSTDROID // MENU drawn by the engine itself: a 2.5D WGSL (wgpu) scene with Controls, Video and Custom Buttons, plus pixel-art touch icons built for thumbs. Unlike the WebView HUD scene, this one runs inside the Rust renderer.</p>
+            <p>RUSTDROID // MENU drawn by the engine itself: a 2.5D WGSL scene rendered through wgpu, with Controls, Video and Custom Buttons, plus pixel-art touch icons built for thumbs. Unlike the WebGL2/GLSL HUD scene, this one runs inside the Rust renderer.</p>
           </div>
           <span class="feature-meta mono">CONTROLS · VIDEO<br>CUSTOM BUTTONS</span>
         </li>
@@ -316,7 +338,7 @@
           <span class="layer-num mono">L01</span>
           <div class="layer-main">
             <h3>WebView HUD</h3>
-            <p>No-box launcher UI and the in-game menu overlay: HTML, CSS and JS rendered over the scene.</p>
+            <p>No-box launcher UI over a living 2.5D scene: HTML, CSS and JS with a WebGL2/GLSL canvas. The in-game RUSTDROID // MENU lives in the engine, drawn with WGSL through wgpu.</p>
           </div>
           <span class="layer-tag mono">HTML / CSS / JS</span>
         </div>
@@ -340,7 +362,7 @@
           <span class="layer-num mono">L04</span>
           <div class="layer-main">
             <h3>:engine NativeActivity</h3>
-            <p>The Horizon engine process: Rust core, world, assets and the game loop on its own surface.</p>
+            <p>The Horizon engine process: Rust core, wgpu renderer, world, assets, game loop and the WGSL RUSTDROID // MENU on its own surface.</p>
           </div>
           <span class="layer-tag mono">RUST · NATIVE</span>
         </div>
@@ -348,7 +370,7 @@
           <span class="layer-num mono">L05</span>
           <div class="layer-main">
             <h3>Raw-Vulkan layer <span class="chip chip-rnd">R&amp;D</span></h3>
-            <p>Research track running beside the Horizon wgpu renderer (not replacing it): swapchain work plus a reflections / AgX / bloom prototype adapted from MIT Granite and Apache-2.0 Filament. Experimental and disabled by default.</p>
+            <p>Separate R&amp;D crate running beside the Horizon wgpu renderer (not replacing it): swapchain work plus a reflections / AgX / bloom prototype adapted from MIT Granite and Apache-2.0 Filament. Experimental and disabled by default.</p>
           </div>
           <span class="layer-tag mono">VULKAN</span>
         </div>

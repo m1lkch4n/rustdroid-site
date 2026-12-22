@@ -10,11 +10,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="RUSTDROID // Android launcher for Horizon">
 <meta property="og:description" content="Minecraft Java 26.3 on a Rust engine. No-box HUD, instances, servers, in-game menu, 120 Hz+ and a raw-Vulkan R&D layer. WIP prototype.">
-<meta property="og:image" content="./assets/social-preview.png">
+<meta property="og:url" content="https://m1lkch4n.github.io/rustdroid-site/">
+<meta property="og:site_name" content="RUSTDROID">
+<meta property="og:image" content="https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="RUSTDROID — Android launcher for Horizon, Minecraft Java 26.3 on a Rust engine">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RUSTDROID // Android launcher for Horizon">
 <meta name="twitter:description" content="Minecraft Java 26.3 on a Rust engine. WIP prototype, fork of horizon.">
-<meta name="twitter:image" content="./assets/social-preview.png">
+<meta name="twitter:image" content="https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png">
+<meta name="twitter:image:alt" content="RUSTDROID — Android launcher for Horizon">
 <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
 <link rel="preload" href="./assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -25,6 +31,35 @@
   :where(a, button):disabled, :where(a, button)[aria-disabled="true"] { opacity: .55; cursor: not-allowed; pointer-events: none; }
 </style>
 <link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://m1lkch4n.github.io/rustdroid-site/#website",
+      "url": "https://m1lkch4n.github.io/rustdroid-site/",
+      "name": "RUSTDROID",
+      "description": "Landing page for RUSTDROID, a No-Box Android launcher for Horizon (Minecraft Java 26.3 on a Rust engine).",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://m1lkch4n.github.io/rustdroid-site/#source",
+      "name": "RUSTDROID",
+      "description": "Open-source Android launcher for Horizon: No-Box HUD, 2.5D scene, in-game menu, touch controls and a raw-Vulkan R&D layer. Work-in-progress prototype; no public APK yet.",
+      "url": "https://m1lkch4n.github.io/rustdroid-site/",
+      "codeRepository": "https://github.com/m1lkch4n/rustdroid",
+      "programmingLanguage": ["Rust", "Kotlin", "JavaScript"],
+      "runtimePlatform": "Android 10+ (arm64-v8a)",
+      "license": "https://github.com/m1lkch4n/rustdroid/blob/main/LICENSE",
+      "image": "https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png",
+      "isAccessibleForFree": true,
+      "sameAs": ["https://github.com/m1lkch4n/rustdroid"]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +87,7 @@
     </nav>
     <div class="header-actions">
       <a class="btn btn-ghost btn-github" href="https://github.com/m1lkch4n/rustdroid" target="_blank" rel="noopener">
-        <span class="gh-label">GitHub <span class="slash">//</span> WIP</span>
+        <span class="gh-label">GitHub <span class="slash">//</span> Source</span>
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
@@ -68,7 +103,7 @@
       <a href="#status">Status</a>
       <a href="#credits">Credits</a>
     </nav>
-    <a class="btn btn-primary" href="https://github.com/m1lkch4n/rustdroid" target="_blank" rel="noopener">GitHub // WIP</a>
+    <a class="btn btn-primary" href="https://github.com/m1lkch4n/rustdroid" target="_blank" rel="noopener">GitHub // Source</a>
   </div>
 </header>
 
@@ -88,7 +123,7 @@
       <div class="hero-lower">
         <div class="hero-copy">
           <p class="hero-sub reveal">Android launcher for Horizon — <strong>Minecraft Java 26.3</strong> on a Rust engine.</p>
-          <p class="hero-desc reveal">A borderless HUD for launching, shaping and steering your builds on Android. Isolated instances, server surfaces, an in-game menu and a raw-Vulkan R&amp;D layer. Built as a fork of horizon. Prototype, not a store release.</p>
+          <p class="hero-desc reveal">A borderless HUD for launching, shaping and steering your builds on Android. Isolated instances, server surfaces, an in-game menu and a raw-Vulkan R&amp;D layer. Built as a fork of horizon.</p>
           <div class="hero-cta reveal">
             <a class="btn btn-primary" href="#demo" data-magnetic>
               <span>Watch the demo</span>
@@ -96,7 +131,7 @@
             </a>
             <a class="btn btn-outline" href="https://github.com/m1lkch4n/rustdroid" target="_blank" rel="noopener" data-magnetic>
               <span>Read the repo</span>
-              <span class="mono btn-note">public // WIP</span>
+              <span class="mono btn-note">public source</span>
             </a>
           </div>
         </div>
@@ -120,7 +155,7 @@
   <!-- TELEMETRY MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marqueeTrack">
-      <span>ANDROID 10+</span><span class="sep">/</span><span>ARM64</span><span class="sep">/</span><span>RUST</span><span class="sep">/</span><span>VULKAN</span><span class="sep">/</span><span>120 Hz+ UNCAPPED</span><span class="sep">/</span><span>NO-BOX HUD</span><span class="sep">/</span><span>2.5D SCENE</span><span class="sep">/</span><span>FORK OF HORIZON</span><span class="sep">/</span><span>WIP PROTOTYPE</span><span class="sep">/</span>
+      <span>ANDROID 10+</span><span class="sep">/</span><span>ARM64</span><span class="sep">/</span><span>RUST</span><span class="sep">/</span><span>VULKAN</span><span class="sep">/</span><span>120 Hz+ UNCAPPED</span><span class="sep">/</span><span>NO-BOX HUD</span><span class="sep">/</span><span>2.5D SCENE</span><span class="sep">/</span><span>FORK OF HORIZON</span><span class="sep">/</span><span>IN-GAME MENU</span><span class="sep">/</span>
     </div>
   </div>
 
@@ -141,7 +176,7 @@
           <span class="hud-bar-right">ACTUAL PROTOTYPE RECORDING</span>
         </div>
         <img class="hud-media" src="./assets/hero.gif" width="860" height="484" alt="Screen recording of the RUSTDROID prototype cycling through the Play, Instances, Servers and Engine screens" loading="lazy" decoding="async">
-        <figcaption class="hud-cap mono"><span>CAPTURE // PROTOTYPE BUILD</span><span class="dim">NO PUBLIC APK YET</span></figcaption>
+        <figcaption class="hud-cap mono"><span>CAPTURE // PROTOTYPE BUILD</span><span class="dim">PLAY → ENGINE</span></figcaption>
       </figure>
     </div>
   </section>
@@ -163,7 +198,7 @@
             <h3>No-Box HUD <span class="chip chip-ready">UI ready</span></h3>
             <p>Every surface floats over a living 2.5D scene instead of stacked cards: hairline frames, registration ticks, mono telemetry and 45° cuts. The launcher is the canvas.</p>
           </div>
-          <span class="feature-meta mono">SCENE // WGSL<br>GEOMETRY // 45°</span>
+          <span class="feature-meta mono">SCENE // WEBGL2<br>GEOMETRY // 45°</span>
         </li>
         <li class="feature reveal">
           <span class="feature-num mono tabular-nums">02</span>
@@ -216,12 +251,12 @@
           </span>
           <div class="feature-body">
             <h3>120 Hz+ &amp; raw Vulkan <span class="chip chip-rnd">R&amp;D</span></h3>
-            <p>Uncapped frame rate on 120 Hz displays, measured around 300+ FPS without post-processing. The raw-Vulkan layer is research: M2b swapchain work and an M3 reflection / AgX / bloom prototype on Granite and Filament, off by default.</p>
+            <p>Uncapped frame rate on 120 Hz displays, measured around 300+ FPS without post-processing. Raw-Vulkan is a separate R&amp;D crate — M2b swapchain, M3 reflections / AgX / bloom adapted from MIT Granite and Apache-2.0 Filament — running beside Horizon's wgpu renderer, off by default.</p>
           </div>
           <span class="feature-meta mono">UNCAPPED FPS<br>POST // OFF</span>
         </li>
       </ol>
-      <p class="honesty mono">HONEST STATE // WIP prototype. Build and server backends and MSAL sign-in are in development. No APK is published here.</p>
+      <p class="honesty mono">HONEST STATE // Build and server backends and MSAL sign-in are still in development; the UI ships ahead of them.</p>
     </div>
   </section>
 
@@ -313,7 +348,7 @@
           <span class="layer-num mono">L05</span>
           <div class="layer-main">
             <h3>Raw-Vulkan layer <span class="chip chip-rnd">R&amp;D</span></h3>
-            <p>Research track: swapchain work plus a reflections / AgX / bloom prototype. Experimental and disabled by default.</p>
+            <p>Research track running beside the Horizon wgpu renderer (not replacing it): swapchain work plus a reflections / AgX / bloom prototype adapted from MIT Granite and Apache-2.0 Filament. Experimental and disabled by default.</p>
           </div>
           <span class="layer-tag mono">VULKAN</span>
         </div>
@@ -327,7 +362,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 class="h2" id="statusTitle"><span class="idx mono tabular-nums">04</span> Status</h2>
-        <p class="section-note mono">WIP // NO DATES PROMISED<br>NO PUBLIC RELEASE YET</p>
+        <p class="section-note mono">ROADMAP // NO DATES PROMISED</p>
       </div>
       <div class="board">
         <div class="board-col reveal">

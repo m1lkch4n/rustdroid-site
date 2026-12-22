@@ -982,3 +982,52 @@ body.lb-open { overflow: hidden; }
   .reveal { opacity: 1; transform: none; }
   .hero-scan { opacity: .2; }
 }
+
+/* ---------------- Outro: launcher scene backdrop for the disclaimer ---------------- */
+.hero {
+  background:
+    radial-gradient(58% 62% at 16% 22%, rgba(255, 91, 31, .10), transparent 72%),
+    radial-gradient(48% 54% at 82% 70%, rgba(58, 111, 140, .12), transparent 72%),
+    linear-gradient(180deg, #08090C 0%, #0B0D12 60%, #08090C 100%);
+}
+.outro {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: clamp(520px, 74svh, 680px);
+  display: flex;
+  align-items: flex-end;
+  border-top: 1px solid var(--border);
+  padding: 96px 0 72px;
+  background: #08090C;
+}
+.outro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.outro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 9, 12, .82) 0%, rgba(8, 9, 12, .52) 46%, rgba(8, 9, 12, .12) 100%),
+    linear-gradient(0deg, rgba(8, 9, 12, .72) 0%, transparent 46%);
+}
+.outro-inner { position: relative; width: 100%; }
+.outro .disclaimer { margin: 0; }
+.outro .disclaimer h3 { margin-bottom: 12px; }
+.outro .disclaimer p { color: var(--muted); line-height: 1.65; }
+.outro .disclaimer a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.outro .disclaimer a:hover { color: var(--text); }
+@media (max-width: 720px) {
+  .outro { min-height: 560px; padding: 56px 0 48px; align-items: flex-end; }
+  .outro::after {
+    background:
+      linear-gradient(180deg, rgba(8, 9, 12, .10) 0%, rgba(8, 9, 12, .20) 46%, rgba(8, 9, 12, .80) 66%, rgba(8, 9, 12, .92) 100%);
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://m1lkch4n.github.io/rustdroid-site/sitemap.xml

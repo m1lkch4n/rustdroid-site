@@ -244,6 +244,7 @@
             <h3>Servers <span class="chip chip-wip">Catalog WIP</span></h3>
             <p class="measure">One compact screen: a SERVERS header, search, and MINETHREADS / SAVED / LAN icons above a single list of rows with SAVE and JOIN. Honest "—" marks replace a fake OFFLINE.</p>
             <p>The catalog lists only Minecraft 26.3/26.4 Horizon servers from Modrinth Discover, Minehut, Czech-Craft, Telegram, YouTube→server and Discord whitelist sources; 1500+ servers are cached, ~290 already have video, and the catalog grows on-demand.</p>
+            <p>The compact list shares the sort, region and <span class="thread-inline">genre=</span> filters (SMP, SURVIVAL, PVP, ANARCHY, PRIVATE, MINIGAMES, RPG, SKYBLOCK, MODDED, CREATIVE, HARDCORE, ROLEPLAY, TECH, OTHER); whitelist servers show APPLY VIA DISCORD, public invites use the Discord API without self-bot automation.</p>
           </div>
           <span class="feature-meta mono">ONE-SCREEN LIST<br>MINETHREADS · SAVED · LAN</span>
         </li>
@@ -299,7 +300,7 @@
           <ul class="thread-list">
             <li><strong>Full-bleed vertical feed.</strong> Official YouTube and TikTok embeds play under a transparent HUD; Telegram, Reddit and 2ch items arrive as cards. No video length limit.</li>
             <li><strong>HUD that stays out of the way.</strong> Likes, comments, share, report, save, join and info live on the rail; SOUND / MUTE is one tap away.</li>
-            <li><strong>Shape the feed.</strong> Sorts FOR YOU / TRENDING / NEW, region AUTO / EU / US / ASIA / RU / GLOBAL, and a GENRE filter: SMP, PVP, ANARCHY, PRIVATE, MINIGAMES, RPG, SKYBLOCK, MODDED and more.</li>
+            <li><strong>Shape the feed.</strong> Sorts FOR YOU / TRENDING / NEW, region AUTO / EU / US / ASIA / RU / GLOBAL, and a GENRE filter: SMP, SURVIVAL, PVP, ANARCHY, PRIVATE, MINIGAMES, RPG, SKYBLOCK, MODDED, CREATIVE, HARDCORE, ROLEPLAY, TECH, OTHER. The same sort, region, genre (<span class="thread-inline">genre=</span>) and whitelist filters apply in the compact SERVERS list.</li>
             <li><strong>Streams, not a fixed list.</strong> On-demand loading shows <span class="thread-inline">RESOLVING N</span> and pulls new videos in without resetting your place. Resume returns to your last position; a failed embed falls back to a poster with RETRY / OPEN IN YOUTUBE.</li>
             <li><strong>Built for Minecraft 26.3 / 26.4.</strong> Feeds are tied to Horizon servers from Modrinth Discover, Minehut, Czech-Craft, niche Telegram channels, YouTube→server clips and Discord whitelist servers.</li>
           </ul>
@@ -319,6 +320,69 @@
             <figcaption class="mono"><span>CARD // TELEGRAM</span><span class="dim">JOIN · SAVE · INFO</span></figcaption>
           </figure>
         </div>
+      </div>
+
+      <div class="thread-filters reveal" aria-labelledby="filtersTitle">
+        <div class="filter-head">
+          <h3 class="mono" id="filtersTitle">FILTERS <span class="dim">//</span> CATALOG</h3>
+          <span class="filter-demo mono">DEMO LAYOUT</span>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label mono">SORT</span>
+          <div class="chip-set" role="group" aria-label="Sort order">
+            <span class="fchip is-active">FOR YOU</span>
+            <span class="fchip">TRENDING</span>
+            <span class="fchip">NEW</span>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label mono">REGION //</span>
+          <div class="chip-set" role="group" aria-label="Region">
+            <span class="fchip is-active">AUTO</span>
+            <span class="fchip">EU</span>
+            <span class="fchip">US</span>
+            <span class="fchip">ASIA</span>
+            <span class="fchip">RU</span>
+            <span class="fchip">GLOBAL</span>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label mono">GENRE //</span>
+          <div class="chip-set" role="group" aria-label="Genre">
+            <span class="fchip">ALL</span>
+            <span class="fchip">SMP</span>
+            <span class="fchip">SURVIVAL</span>
+            <span class="fchip is-active">PVP</span>
+            <span class="fchip">ANARCHY</span>
+            <span class="fchip">PRIVATE</span>
+            <span class="fchip">MINIGAMES</span>
+            <span class="fchip">RPG</span>
+            <span class="fchip">SKYBLOCK</span>
+            <span class="fchip">MODDED</span>
+            <span class="fchip">CREATIVE</span>
+            <span class="fchip">HARDCORE</span>
+            <span class="fchip">ROLEPLAY</span>
+            <span class="fchip">TECH</span>
+            <span class="fchip">OTHER</span>
+          </div>
+        </div>
+        <div class="wl-card">
+          <div class="wl-head">
+            <span class="mono wl-tag">WHITELIST <span class="dim">//</span> APPLY VIA DISCORD</span>
+            <span class="mono dim">EXAMPLE SMP</span>
+          </div>
+          <div class="wl-meta mono">
+            <span>EXAMPLE SMP</span>
+            <span>MC-EXAMPLE.ORG:25565</span>
+            <span>26.3 / 26.4</span>
+            <span>2,500 MEMBERS</span>
+          </div>
+          <div class="wl-actions">
+            <span class="wl-open mono">OPEN DISCORD</span>
+            <span class="wl-ghost mono">SAVE</span>
+          </div>
+        </div>
+        <p class="filter-note">Filters in MINETHREADS and the compact SERVERS list: sort, region, genre, whitelist/Discord. Private servers use APPLY VIA DISCORD; public invites come through the Discord API without self-bot automation.</p>
       </div>
     </div>
   </section>

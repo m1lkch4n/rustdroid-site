@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RUSTDROID // Android launcher for Horizon</title>
 <link rel="canonical" href="https://m1lkch4n.github.io/rustdroid-site/">
-<meta name="description" content="RUSTDROID — No-Box HUD Android launcher for Horizon: Minecraft Java 26.3 on a Rust engine. Vulkan + wgpu rendering, instances, servers, in-game menu. WIP prototype.">
+<meta name="description" content="RUSTDROID — No-Box HUD Android launcher for Horizon: Minecraft Java 26.3 on a Rust engine. MINETHREADS short-video server feed, wgpu, Vulkan. WIP prototype.">
 <meta name="theme-color" content="#08090C">
 <!-- Google Search Console: <meta name="google-site-verification" content="..."> -->
 <!-- Yandex Webmaster: <meta name="yandex-verification" content="..."> -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="RUSTDROID // Android launcher for Horizon">
-<meta property="og:description" content="Minecraft Java 26.3 on a Rust engine. No-Box HUD, Vulkan and wgpu rendering, instances, servers, in-game menu, 120 Hz+. WIP prototype.">
+<meta property="og:description" content="Minecraft Java 26.3 on a Rust engine. No-Box HUD, MINETHREADS short-video server feed, Vulkan and wgpu rendering, instances, servers. WIP prototype.">
 <meta property="og:url" content="https://m1lkch4n.github.io/rustdroid-site/">
 <meta property="og:site_name" content="RUSTDROID">
 <meta property="og:locale" content="en_US">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="RUSTDROID — Android launcher for Horizon, Minecraft Java 26.3 on a Rust engine">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RUSTDROID // Android launcher for Horizon">
-<meta name="twitter:description" content="Minecraft Java 26.3 on a Rust engine. No-Box HUD, Vulkan and wgpu rendering. WIP prototype, fork of horizon.">
+<meta name="twitter:description" content="Minecraft Java 26.3 on a Rust engine. No-Box HUD, MINETHREADS, Vulkan and wgpu rendering. WIP prototype, fork of horizon.">
 <meta name="twitter:image" content="https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png">
 <meta name="twitter:image:alt" content="RUSTDROID — No-Box HUD Android launcher for Horizon">
 <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
@@ -44,14 +44,14 @@
       "@id": "https://m1lkch4n.github.io/rustdroid-site/#website",
       "url": "https://m1lkch4n.github.io/rustdroid-site/",
       "name": "RUSTDROID",
-      "description": "Landing page for RUSTDROID, a No-Box Android launcher for Horizon (Minecraft Java 26.3 on a Rust engine).",
+      "description": "Landing page for RUSTDROID, a No-Box Android launcher for Horizon (Minecraft Java 26.3/26.4 on a Rust engine) with the MINETHREADS server video feed.",
       "inLanguage": "en"
     },
     {
       "@type": "SoftwareSourceCode",
       "@id": "https://m1lkch4n.github.io/rustdroid-site/#source",
       "name": "RUSTDROID",
-      "description": "Open-source Android launcher for Horizon: No-Box HUD, 2.5D scene, in-game menu, touch controls and a raw-Vulkan R&D layer. Work-in-progress prototype; no public APK yet.",
+      "description": "Open-source Android launcher for Horizon: No-Box HUD, 2.5D scene, MINETHREADS server video feed, in-game menu, touch controls and a raw-Vulkan R&D layer. Work-in-progress prototype; no public APK yet.",
       "url": "https://m1lkch4n.github.io/rustdroid-site/",
       "codeRepository": "https://github.com/m1lkch4n/rustdroid",
       "programmingLanguage": ["Rust", "Kotlin", "JavaScript"],
@@ -65,7 +65,7 @@
       "@type": "SoftwareApplication",
       "@id": "https://m1lkch4n.github.io/rustdroid-site/#app",
       "name": "RUSTDROID",
-      "description": "No-Box HUD Android launcher for Horizon: Minecraft Java 26.3 on a Rust engine, with wgpu rendering, an in-game menu and a separate raw-Vulkan R&D layer. Work-in-progress prototype; no public APK yet.",
+      "description": "No-Box HUD Android launcher for Horizon: Minecraft Java 26.3 on a Rust engine, with the MINETHREADS short-video server feed, wgpu rendering, an in-game menu and a separate raw-Vulkan R&D layer. Work-in-progress prototype; no public APK yet.",
       "url": "https://m1lkch4n.github.io/rustdroid-site/",
       "image": "https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png",
       "operatingSystem": "Android 10+",
@@ -102,8 +102,9 @@
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#features">Features</a>
+      <a href="#minethreads">MINETHREADS</a>
       <a href="#screens">Screens</a>
-      <a href="#architecture">Architecture</a>
+      <a href="#architecture">Stack</a>
       <a href="#status">Status</a>
       <a href="#credits">Credits</a>
     </nav>
@@ -120,8 +121,9 @@
   <div class="mobile-menu" id="mobileMenu" hidden>
     <nav aria-label="Mobile">
       <a href="#features">Features</a>
+      <a href="#minethreads">MINETHREADS</a>
       <a href="#screens">Screens</a>
-      <a href="#architecture">Architecture</a>
+      <a href="#architecture">Stack</a>
       <a href="#status">Status</a>
       <a href="#credits">Credits</a>
     </nav>
@@ -145,7 +147,7 @@
       <div class="hero-lower">
         <div class="hero-copy">
           <p class="hero-sub reveal">Android launcher for Horizon — <strong>Minecraft Java 26.3</strong> on a Rust engine.</p>
-          <p class="hero-desc reveal">A borderless HUD for launching, shaping and steering your builds on Android. Isolated instances, server surfaces, an in-game menu and a raw-Vulkan R&amp;D layer. Built as a fork of horizon.</p>
+          <p class="hero-desc reveal">A borderless HUD for launching, shaping and steering your builds on Android. Isolated instances, a compact server list, the portrait <strong>MINETHREADS</strong> feed, an in-game menu and a raw-Vulkan R&amp;D layer. Built as a fork of horizon.</p>
           <div class="hero-cta reveal">
             <a class="btn btn-primary" href="#demo" data-magnetic>
               <span>Watch the demo</span>
@@ -177,7 +179,7 @@
   <!-- TELEMETRY MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marqueeTrack">
-      <span>ANDROID 10+</span><span class="sep">/</span><span>ARM64</span><span class="sep">/</span><span>RUST</span><span class="sep">/</span><span>VULKAN</span><span class="sep">/</span><span>120 Hz+ UNCAPPED</span><span class="sep">/</span><span>NO-BOX HUD</span><span class="sep">/</span><span>2.5D SCENE</span><span class="sep">/</span><span>FORK OF HORIZON</span><span class="sep">/</span><span>IN-GAME MENU</span><span class="sep">/</span>
+      <span>ANDROID 10+</span><span class="sep">/</span><span>ARM64</span><span class="sep">/</span><span>RUST</span><span class="sep">/</span><span>VULKAN</span><span class="sep">/</span><span>120 Hz+ UNCAPPED</span><span class="sep">/</span><span>NO-BOX HUD</span><span class="sep">/</span><span>2.5D SCENE</span><span class="sep">/</span><span>FORK OF HORIZON</span><span class="sep">/</span><span>IN-GAME MENU</span><span class="sep">/</span><span>MINETHREADS</span><span class="sep">/</span>
     </div>
   </div>
 
@@ -229,9 +231,9 @@
           </span>
           <div class="feature-body">
             <h3>Instances <span class="chip chip-wip">Backend WIP</span></h3>
-            <p>Isolated mod builds with QUICK / MAX profiles, mods and packs per instance. The UI is in place; the build backend is still in progress.</p>
+            <p>Isolated mod builds with QUICK / MAX profiles, mods and resource packs per instance, wired to the launcher bridge (v16 UI) and SAF storage on Android. The UI is in place; the build backend is still in progress.</p>
           </div>
-          <span class="feature-meta mono">QUICK / MAX<br>MODS · PACKS</span>
+          <span class="feature-meta mono">QUICK / MAX<br>MODS · PACKS · SAF</span>
         </li>
         <li class="feature reveal">
           <span class="feature-num mono tabular-nums">03</span>
@@ -239,10 +241,11 @@
             <svg viewBox="0 0 32 32" width="32" height="32"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9h20v14H6z"/><path d="M6 9V6M26 9V6M6 26v-3M26 26v-3"/><path d="M11 14h4v4h-4z"/><path d="M19 14h6M19 18h6"/></g></svg>
           </span>
           <div class="feature-body">
-            <h3>Servers <span class="chip chip-wip">Backend WIP</span></h3>
-            <p>Four surfaces: DISCOVER, SEARCH, SAVED and LAN, with a network catalog when a bridge answers. The UI is ready; discovery and account plumbing are in development.</p>
+            <h3>Servers <span class="chip chip-wip">Catalog WIP</span></h3>
+            <p class="measure">One compact screen: a SERVERS header, search, and MINETHREADS / SAVED / LAN icons above a single list of rows with SAVE and JOIN. Honest "—" marks replace a fake OFFLINE.</p>
+            <p>The catalog lists only Minecraft 26.3/26.4 Horizon servers from Modrinth Discover, Minehut, Czech-Craft, Telegram, YouTube→server and Discord whitelist sources; 1500+ servers are cached, ~290 already have video, and the catalog grows on-demand.</p>
           </div>
-          <span class="feature-meta mono">DISCOVER · SEARCH<br>SAVED · LAN</span>
+          <span class="feature-meta mono">ONE-SCREEN LIST<br>MINETHREADS · SAVED · LAN</span>
         </li>
         <li class="feature reveal">
           <span class="feature-num mono tabular-nums">04</span>
@@ -273,12 +276,50 @@
           </span>
           <div class="feature-body">
             <h3>120 Hz+ &amp; raw Vulkan <span class="chip chip-rnd">R&amp;D</span></h3>
-            <p>Uncapped frame rate on 120 Hz displays, measured around 300+ FPS without post-processing. Raw-Vulkan is a separate R&amp;D crate — M2b swapchain, M3 reflections / AgX / bloom adapted from MIT Granite and Apache-2.0 Filament — running beside Horizon's wgpu renderer, off by default.</p>
+            <p class="measure">Uncapped frame rate on 120 Hz displays, measured around 300+ FPS without post-processing. The wgpu path carries v20/v21b post-processing (AgX, bloom, AO), with SSR behind a flag.</p>
+            <p>Raw-Vulkan is a separate R&amp;D crate — M2b swapchain, M3 reflections / AgX / bloom adapted from MIT Granite and Apache-2.0 Filament — running beside Horizon's wgpu renderer, off by default.</p>
           </div>
-          <span class="feature-meta mono">UNCAPPED FPS<br>POST // OFF</span>
+          <span class="feature-meta mono">UNCAPPED FPS<br>AGX · BLOOM · AO</span>
         </li>
       </ol>
-      <p class="honesty mono">HONEST STATE // Build and server backends and MSAL sign-in are still in development; the UI ships ahead of them.</p>
+      <p class="honesty mono">HONEST STATE // Build backend, Discord whitelist plumbing and MSAL sign-in are still in development; the UI ships ahead of them.</p>
+    </div>
+  </section>
+
+  <!-- MINETHREADS -->
+  <section class="minethreads section" id="minethreads" aria-labelledby="minethreadsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="minethreadsTitle"><span class="idx mono tabular-nums">02</span> MINETHREADS</h2>
+        <p class="section-note mono">PORTRAIT SHORT-VIDEO FEED<br>OPENED FROM SERVERS · FORMERLY TRENDS</p>
+      </div>
+      <div class="thread-grid">
+        <div class="thread-copy reveal">
+          <p class="thread-lead">MINETHREADS is a separate portrait app inside RUSTDROID: it opens from SERVERS like a new window and turns the server catalog into a vertical, full-bleed feed of short clips.</p>
+          <ul class="thread-list">
+            <li><strong>Full-bleed vertical feed.</strong> Official YouTube and TikTok embeds play under a transparent HUD; Telegram, Reddit and 2ch items arrive as cards. No video length limit.</li>
+            <li><strong>HUD that stays out of the way.</strong> Likes, comments, share, report, save, join and info live on the rail; SOUND / MUTE is one tap away.</li>
+            <li><strong>Shape the feed.</strong> Sorts FOR YOU / TRENDING / NEW, region AUTO / EU / US / ASIA / RU / GLOBAL, and a GENRE filter: SMP, PVP, ANARCHY, PRIVATE, MINIGAMES, RPG, SKYBLOCK, MODDED and more.</li>
+            <li><strong>Streams, not a fixed list.</strong> On-demand loading shows <span class="thread-inline">RESOLVING N</span> and pulls new videos in without resetting your place. Resume returns to your last position; a failed embed falls back to a poster with RETRY / OPEN IN YOUTUBE.</li>
+            <li><strong>Built for Minecraft 26.3 / 26.4.</strong> Feeds are tied to Horizon servers from Modrinth Discover, Minehut, Czech-Craft, niche Telegram channels, YouTube→server clips and Discord whitelist servers.</li>
+          </ul>
+          <p class="honesty mono">DATA GROWS ON-DEMAND // 1500+ SERVERS CACHED, ~290 WITH VIDEO // NO COOKIES, ANONYMOUS CLIENT ID</p>
+        </div>
+        <div class="thread-phones">
+          <figure class="thread-phone reveal">
+            <button class="screen-open" type="button" data-lightbox="./assets/minethreads.png" data-caption="MINETHREADS // portrait feed with video, sound and RESOLVING">
+              <img src="./assets/minethreads.png" width="632" height="1390" alt="MINETHREADS portrait feed playing a Minecraft server video with transparent HUD, sound icon and RESOLVING counter" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="mono"><span>FEED // HUD</span><span class="dim">SOUND · RESOLVING</span></figcaption>
+          </figure>
+          <figure class="thread-phone thread-offset reveal">
+            <button class="screen-open" type="button" data-lightbox="./assets/minethreads-telegram.png" data-caption="MINETHREADS // Telegram card with join and open actions">
+              <img src="./assets/minethreads-telegram.png" width="632" height="1390" alt="MINETHREADS portrait feed showing a Telegram card for a Minecraft server with save, join and open actions" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="mono"><span>CARD // TELEGRAM</span><span class="dim">JOIN · SAVE · INFO</span></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -286,8 +327,8 @@
   <section class="screens section" id="screens" aria-labelledby="screensTitle">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2" id="screensTitle"><span class="idx mono tabular-nums">02</span> Screens</h2>
-        <p class="section-note mono">FOUR SURFACES<br>CLICK ANY FRAME TO ENLARGE</p>
+        <h2 class="h2" id="screensTitle"><span class="idx mono tabular-nums">03</span> Screens</h2>
+        <p class="section-note mono">FOUR SURFACES + MINETHREADS<br>CLICK ANY FRAME TO ENLARGE</p>
       </div>
       <div class="screens-shell reveal">
         <div class="tabs" role="tablist" aria-label="Launcher screens">
@@ -310,10 +351,10 @@
             <p class="screen-cap mono"><span>INSTANCES // ISOLATED MOD BUILDS</span><span class="dim">QUICK / MAX · MODS · PACKS</span></p>
           </div>
           <div class="screen-panel" role="tabpanel" id="panel-servers" aria-labelledby="tab-servers" data-screen="servers" hidden>
-            <button class="screen-open" type="button" data-lightbox="./assets/servers.png" data-caption="SERVERS // discover, search, saved, LAN">
-              <img src="./assets/servers.png" width="1280" height="720" alt="RUSTDROID Servers screen showing Discover, Search, Saved and LAN tabs with an empty network catalog" loading="lazy" decoding="async">
+            <button class="screen-open" type="button" data-lightbox="./assets/servers.png" data-caption="SERVERS // compact one-screen HUD with search, MINETHREADS, SAVED and LAN">
+              <img src="./assets/servers.png" width="1390" height="632" alt="RUSTDROID compact Servers screen with search, MINETHREADS, SAVED and LAN icons above a single list of Minecraft 26.3 server rows with SAVE and JOIN controls" loading="lazy" decoding="async">
             </button>
-            <p class="screen-cap mono"><span>SERVERS // DISCOVER · SEARCH · SAVED · LAN</span><span class="dim">NETWORK CATALOG · WIP BACKEND</span></p>
+            <p class="screen-cap mono"><span>SERVERS // COMPACT ONE-SCREEN HUD</span><span class="dim">MINETHREADS · SAVED · LAN · HONEST —</span></p>
           </div>
           <div class="screen-panel" role="tabpanel" id="panel-engine" aria-labelledby="tab-engine" data-screen="engine" hidden>
             <button class="screen-open" type="button" data-lightbox="./assets/engine.png" data-caption="ENGINE // GPU settings catalog">
@@ -330,7 +371,7 @@
   <section class="arch section" id="architecture" aria-labelledby="archTitle">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2" id="archTitle"><span class="idx mono tabular-nums">03</span> Stack</h2>
+        <h2 class="h2" id="archTitle"><span class="idx mono tabular-nums">04</span> Stack</h2>
         <p class="section-note mono">HUD → BRIDGE → SHELL<br>→ ENGINE → VULKAN</p>
       </div>
       <div class="stack" role="list" aria-label="RUSTDROID architecture layers">
@@ -338,7 +379,7 @@
           <span class="layer-num mono">L01</span>
           <div class="layer-main">
             <h3>WebView HUD</h3>
-            <p>No-box launcher UI over a living 2.5D scene: HTML, CSS and JS with a WebGL2/GLSL canvas. The in-game RUSTDROID // MENU lives in the engine, drawn with WGSL through wgpu.</p>
+            <p>No-box launcher UI over a living 2.5D scene: HTML, CSS and JS with a WebGL2/GLSL canvas, plus the portrait MINETHREADS feed opened from SERVERS. The in-game RUSTDROID // MENU lives in the engine, drawn with WGSL through wgpu.</p>
           </div>
           <span class="layer-tag mono">HTML / CSS / JS</span>
         </div>
@@ -383,7 +424,7 @@
   <section class="status section" id="status" aria-labelledby="statusTitle">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2" id="statusTitle"><span class="idx mono tabular-nums">04</span> Status</h2>
+        <h2 class="h2" id="statusTitle"><span class="idx mono tabular-nums">05</span> Status</h2>
         <p class="section-note mono">ROADMAP // NO DATES PROMISED</p>
       </div>
       <div class="board">
@@ -391,8 +432,10 @@
           <h3 class="mono"><span class="dot dot-done" aria-hidden="true"></span> Done</h3>
           <ul>
             <li>v16 launcher UI</li>
+            <li>Compact one-screen SERVERS HUD</li>
+            <li>MINETHREADS portrait feed</li>
             <li>RUSTDROID in-game menu</li>
-            <li>Pixel touch buttons</li>
+            <li>v20/v21b post: AgX, bloom, AO</li>
             <li>120 Hz / uncapped FPS</li>
             <li>Offline game launch from APK</li>
           </ul>
@@ -400,10 +443,10 @@
         <div class="board-col reveal">
           <h3 class="mono"><span class="dot dot-wip" aria-hidden="true"></span> In progress</h3>
           <ul>
-            <li>Build and mod backend</li>
-            <li>Server surfaces backend</li>
+            <li>INSTANCES build and mod backend</li>
+            <li>Catalog providers and Discord whitelist</li>
             <li>MSAL account sign-in</li>
-            <li>In-game post-processing</li>
+            <li>SSR behind a flag</li>
           </ul>
         </div>
         <div class="board-col reveal">
@@ -423,7 +466,7 @@
   <section class="credits section" id="credits" aria-labelledby="creditsTitle">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2" id="creditsTitle"><span class="idx mono tabular-nums">05</span> Credits</h2>
+        <h2 class="h2" id="creditsTitle"><span class="idx mono tabular-nums">06</span> Credits</h2>
         <p class="section-note mono">BUILT ON OPEN WORK<br>USED WITH ATTRIBUTION</p>
       </div>
       <div class="credits-grid">
@@ -476,6 +519,7 @@
     <nav class="mono footer-links" aria-label="Footer">
       <a href="https://github.com/m1lkch4n/rustdroid" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/GoyDevv/Horizon-Android" target="_blank" rel="noopener">Upstream</a>
+      <a href="./privacy.html">Privacy</a>
       <a href="#credits">Credits</a>
       <a href="#top">Top ↑</a>
     </nav>

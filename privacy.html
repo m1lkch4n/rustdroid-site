@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy // RUSTDROID</title>
+<link rel="canonical" href="https://m1lkch4n.github.io/rustdroid-site/privacy.html">
+<meta name="description" content="RUSTDROID privacy notes: no stored tokens or profiles, public server catalog metadata, anonymous MINETHREADS interactions via localStorage clientId, official embeds and removal requests.">
+<meta name="theme-color" content="#08090C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy // RUSTDROID">
+<meta property="og:description" content="No stored tokens or profiles, public catalog metadata, anonymous MINETHREADS interactions and official video embeds.">
+<meta property="og:url" content="https://m1lkch4n.github.io/rustdroid-site/privacy.html">
+<meta property="og:site_name" content="RUSTDROID">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy // RUSTDROID">
+<meta name="twitter:description" content="No stored tokens or profiles, public catalog metadata, anonymous MINETHREADS interactions and official video embeds.">
+<meta name="twitter:image" content="https://m1lkch4n.github.io/rustdroid-site/assets/social-preview.png">
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* base interaction states for native controls; full theme lives in styles.css */
+  :where(a, button):focus-visible { outline: 2px solid #FFD166; outline-offset: 3px; }
+  :where(a, button):hover { text-decoration-color: currentColor; }
+  :where(a, button):active { transform: translateY(1px); }
+  :where(a, button):disabled, :where(a, button)[aria-disabled="true"] { opacity: .55; cursor: not-allowed; pointer-events: none; }
+</style>
+<link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Privacy // RUSTDROID",
+  "url": "https://m1lkch4n.github.io/rustdroid-site/privacy.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "RUSTDROID",
+    "url": "https://m1lkch4n.github.io/rustdroid-site/"
+  },
+  "inLanguage": "en"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <a class="brand" href="./index.html" aria-label="RUSTDROID home">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter" stroke-linecap="square">
+          <path d="M12 2.5 21 7v10l-9 4.5L3 17V7z"/>
+          <path d="M3 7l9 4.6L21 7M12 11.6v9.9"/>
+          <path d="M7.5 9.2v4.8M16.5 9.2v4.8"/>
+        </g>
+      </svg>
+      <span class="brand-name">RUSTDROID</span>
+      <span class="brand-sub">fork of horizon</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./index.html#features">Features</a>
+      <a href="./index.html#minethreads">MINETHREADS</a>
+      <a href="./index.html#screens">Screens</a>
+      <a href="./index.html#status">Status</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary" href="./index.html">Back to landing</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap privacy-main">
+    <div class="privacy-hero">
+      <p class="kicker mono"><span class="rec" aria-hidden="true"></span> RUSTDROID <span class="dim">//</span> PRIVACY <span class="dim">//</span> WIP PROTOTYPE</p>
+      <h1>Privacy</h1>
+      <p>Short, plain-language notes on what RUSTDROID and MINETHREADS do with data. Updated 2026-12-22. This page describes a work-in-progress open-source prototype; details may change as the project develops.</p>
+    </div>
+
+    <section class="privacy-block" aria-labelledby="p-tokens">
+      <span class="mono dim">01 // ACCOUNTS</span>
+      <h2 id="p-tokens">No stored tokens or profiles</h2>
+      <p>RUSTDROID does not run a sign-in server and does not collect Microsoft, Xbox or Minecraft tokens or profiles for the landing page, the server catalog or MINETHREADS.</p>
+      <p>In the Android app, sign-in tokens stay native-side in an app-private store encrypted with an Android Keystore key and are never passed to the WebView HUD. The real Microsoft sign-in flow is still in development; until it is configured, the app uses an offline development profile only.</p>
+    </section>
+
+    <section class="privacy-block" aria-labelledby="p-site">
+      <span class="mono dim">02 // THIS WEBSITE</span>
+      <h2 id="p-site">Static landing page</h2>
+      <p>This landing page is static files hosted on GitHub Pages. It sets no cookies, runs no analytics or ad trackers and stores nothing in your browser. Standard server logs are handled by GitHub under its own policies.</p>
+    </section>
+
+    <section class="privacy-block" aria-labelledby="p-catalog">
+      <span class="mono dim">03 // CATALOG</span>
+      <h2 id="p-catalog">Public server metadata and attribution</h2>
+      <p>The catalog stores only public metadata about Minecraft 26.3/26.4 Horizon servers: names, addresses, versions, short descriptions, public tags, public player counts and public invite or video links. It does not store private messages, credentials or private account data.</p>
+      <p class="measure">Catalog and feed items come from public sources: Modrinth Discover, Minehut, Czech-Craft, niche Telegram channels, public YouTube and TikTok clips, and public Discord invites or whitelist application links.</p>
+      <p>Attribution goes to Czech-Craft.eu, Modrinth, Minehut, YouTube, TikTok, Discord and Telegram; all names and trademarks belong to their respective owners and no endorsement is implied.</p>
+      <p>Discord whitelist entries link to the server's own application flow ("APPLY VIA DISCORD"). Public invites are read through the Discord API without self-bot automation.</p>
+    </section>
+
+    <section class="privacy-block" aria-labelledby="p-feed">
+      <span class="mono dim">04 // MINETHREADS</span>
+      <h2 id="p-feed">Anonymous likes, comments and reports</h2>
+      <p>MINETHREADS interactions — likes, comments, share, report, save, join and info — are anonymous. They are keyed to a random <span class="mono">clientId</span> generated in your browser and kept in <span class="mono">localStorage</span>; no account is required and no cross-site tracking is performed.</p>
+      <p>You can clear this local data at any time by clearing site or app storage, which removes your saved clientId and local preferences.</p>
+    </section>
+
+    <section class="privacy-block" aria-labelledby="p-video">
+      <span class="mono dim">05 // VIDEO</span>
+      <h2 id="p-video">Official embeds, no re-hosting</h2>
+      <p class="measure">RUSTDROID does not download, copy or re-upload videos. YouTube and TikTok clips play through the platforms' official embedded players, and Telegram, Reddit and 2ch items are shown as cards or links.</p>
+      <p>Those platforms may set their own cookies or process device data under their own privacy policies; we do not control that.</p>
+    </section>
+
+    <section class="privacy-block" aria-labelledby="p-removal">
+      <span class="mono dim">06 // REMOVAL</span>
+      <h2 id="p-removal">Reports and removal requests</h2>
+      <p>Every MINETHREADS item has a report action. To request removal or correction of a server listing, video reference or other metadata, open an issue in the public repository: <a href="https://github.com/m1lkch4n/rustdroid/issues" target="_blank" rel="noopener">github.com/m1lkch4n/rustdroid/issues</a>. We remove or fix items that are private, outdated or used without permission.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="miter" stroke-linecap="square">
+          <path d="M12 2.5 21 7v10l-9 4.5L3 17V7z"/>
+          <path d="M3 7l9 4.6L21 7M12 11.6v9.9"/>
+        </g>
+      </svg>
+      <span class="mono">RUSTDROID <span class="dim">//</span> fork of horizon</span>
+    </div>
+    <p class="mono footer-copy">© <span id="year" class="tabular-nums">2026</span> RUSTDROID CONTRIBUTORS <span class="dim">/</span> UNOFFICIAL</p>
+    <nav class="mono footer-links" aria-label="Footer">
+      <a href="./index.html">Landing</a>
+      <a href="https://github.com/m1lkch4n/rustdroid" target="_blank" rel="noopener">GitHub</a>
+      <a href="./index.html#credits">Credits</a>
+      <a href="./index.html">Top ↑</a>
+    </nav>
+  </div>
+  <div class="footer-rule" aria-hidden="true"></div>
+</footer>
+
+<script>
+(function () {
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

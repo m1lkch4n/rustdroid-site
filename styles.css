@@ -988,7 +988,7 @@ body.lb-open { overflow: hidden; }
   background:
     radial-gradient(58% 62% at 16% 22%, rgba(255, 91, 31, .10), transparent 72%),
     radial-gradient(48% 54% at 82% 70%, rgba(58, 111, 140, .12), transparent 72%),
-    linear-gradient(180deg, #08090C 0%, #0B0D12 60%, #08090C 100%);
+    linear-gradient(180deg, var(--surface-0) 0%, var(--surface-1) 60%, var(--surface-0) 100%);
 }
 .outro {
   position: relative;
@@ -999,7 +999,7 @@ body.lb-open { overflow: hidden; }
   align-items: flex-end;
   border-top: 1px solid var(--border);
   padding: 96px 0 72px;
-  background: #08090C;
+  background: var(--surface-0);
 }
 .outro-canvas {
   position: absolute;

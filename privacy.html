@@ -76,9 +76,9 @@
 <main id="main">
   <div class="wrap privacy-main">
     <div class="privacy-hero">
-      <p class="kicker mono"><span class="rec" aria-hidden="true"></span> RUSTDROID <span class="dim">//</span> PRIVACY <span class="dim">//</span> WIP PROTOTYPE</p>
+      <p class="kicker mono"><span class="rec" aria-hidden="true"></span> RUSTDROID <span class="dim">//</span> PRIVACY <span class="dim">//</span> PRE-RELEASE</p>
       <h1>Privacy</h1>
-      <p>Short, plain-language notes on what RUSTDROID and MINETHREADS do with data. Updated 2026-12-22. This page describes a work-in-progress open-source prototype; details may change as the project develops.</p>
+      <p>Short, plain-language notes on what RUSTDROID and MINETHREADS do with data. Updated 2026-12-23. This page describes a pre-release open-source project; details may change as the project develops.</p>
     </div>
 
     <section class="privacy-block" aria-labelledby="p-tokens">
@@ -98,8 +98,8 @@
       <span class="mono dim">03 // CATALOG</span>
       <h2 id="p-catalog">Public server metadata and attribution</h2>
       <p>The catalog stores only public metadata about Minecraft 26.3/26.4 Horizon servers: names, addresses, versions, short descriptions, public tags, public player counts and public invite or video links. It does not store private messages, credentials or private account data.</p>
-      <p class="measure">Catalog and feed items come from public sources: Modrinth Discover, Minehut, Czech-Craft, niche Telegram channels, public YouTube and TikTok clips, and public Discord invites or whitelist application links.</p>
-      <p>Attribution goes to Czech-Craft.eu, Modrinth, Minehut, YouTube, TikTok, Discord and Telegram; all names and trademarks belong to their respective owners and no endorsement is implied.</p>
+      <p class="measure">Catalog and feed items come from public sources: Modrinth Discover, Minehut, Czech-Craft, public Telegram channels, public YouTube and TikTok clips, and public Discord invites or whitelist application links.</p>
+      <p>Attribution goes to Czech-Craft.eu, Modrinth, Minehut, YouTube, TikTok, Discord and Telegram; all names and trademarks belong to their respective owners and no endorsement is implied. Each MINETHREADS card can report content or request removal.</p>
       <p>Discord whitelist entries link to the server's own application flow ("APPLY VIA DISCORD"). Public invites are read through the Discord API without self-bot automation.</p>
     </section>
 
@@ -107,13 +107,14 @@
       <span class="mono dim">04 // MINETHREADS</span>
       <h2 id="p-feed">Anonymous likes, comments and reports</h2>
       <p>MINETHREADS interactions — likes, comments, share, report, save, join and info — are anonymous. They are keyed to a random <span class="mono">clientId</span> generated in your browser and kept in <span class="mono">localStorage</span>; no account is required and no cross-site tracking is performed.</p>
-      <p>You can clear this local data at any time by clearing site or app storage, which removes your saved clientId and local preferences.</p>
+      <p>The MINETHREADS API stores a random pseudonymous <span class="mono">clientId</span> and your aggregate interactions (impressions, watch progress 25/50/75/100%, likes, comments, saves, shares, reports, joins and search queries) for recommendations and privacy-friendly statistics. Raw IP addresses are never stored: anti-abuse rate limits use only <span class="mono">sha256(ip + daily rotating salt)</span>; the salt expires after 24 hours. Events are kept for up to 90 days; local search history, offline cards and the media cache live on your device.</p>
+      <p>Use <strong>DELETE MY DATA</strong> in MINETHREADS Server INFO to remove your server-side profile, events, seen list, not-interested list, comments, likes and abuse counters, then rotate your local clientId. Clearing app storage removes local preferences, history and cached media. You can also request deletion by opening an issue.</p>
     </section>
 
     <section class="privacy-block" aria-labelledby="p-video">
       <span class="mono dim">05 // VIDEO</span>
       <h2 id="p-video">Official embeds, no re-hosting</h2>
-      <p class="measure">RUSTDROID does not download, copy or re-upload videos. YouTube and TikTok clips play through the platforms' official embedded players, and Telegram, Reddit and 2ch items are shown as cards or links.</p>
+      <p class="measure">RUSTDROID does not download, copy or re-upload YouTube or TikTok videos: they play through the platforms' official embedded players. Public Telegram channel posts are previewed through links/cached thumbnails and, for public channels only, short media cached on the server for playback. No private channels, self-bots or re-uploaded YouTube/TikTok copies are used. 18+ content is outside the public v1.0 release.</p>
       <p>Those platforms may set their own cookies or process device data under their own privacy policies; we do not control that.</p>
     </section>
 
